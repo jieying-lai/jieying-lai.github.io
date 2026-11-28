@@ -457,11 +457,11 @@
       if (!ambientEnabled) return;
       ctx.clearRect(0, 0, w, h);
 
-      // Soft champagne aura following cursor
+      // Soft warm golden aura following cursor
       if (pointer.active) {
         const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 280);
-        aura.addColorStop(0, "rgba(216, 184, 120, 0.065)");
-        aura.addColorStop(1, "rgba(216, 184, 120, 0)");
+        aura.addColorStop(0, "rgba(212, 166, 74, 0.11)");
+        aura.addColorStop(1, "rgba(212, 166, 74, 0)");
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, w, h);
       }
@@ -488,7 +488,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 208, 148, ${p.alpha})`;
+        ctx.fillStyle = `rgba(184, 134, 45, ${p.alpha * 0.68})`;
         ctx.fill();
 
         // Subtle architectural constellation hairlines
@@ -499,7 +499,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(216, 184, 120, ${(1 - d / 130) * 0.09})`;
+            ctx.strokeStyle = `rgba(184, 134, 45, ${(1 - d / 130) * 0.13})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
